@@ -21,6 +21,7 @@ app.use(
 // ────────────────────────────────────────────
 const allowedOrigins = [
   ENV.CLIENT_URL,
+  'https://chatbot-nine-liard-xq376f4f9s.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ].filter(Boolean);
