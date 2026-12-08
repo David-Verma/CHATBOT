@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI</title>
+    <meta name="description" content="Next-generation intelligent AI workspace with multi-model conversations, document understanding, and long-term memory." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('nexa_theme');
+          var userTheme = null;
+          try {
+            var cached = localStorage.getItem('nexa_user');
+            if (cached) userTheme = JSON.parse(cached).themePreference;
+          } catch(e) {}
+          var theme = saved || userTheme || 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.add(theme);
+          if (theme === 'dark') {
+            document.documentElement.classList.remove('light');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased font-sans selection:bg-[#D6FF3F] selection:text-[#0B0B0A] overflow-x-hidden min-h-screen transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

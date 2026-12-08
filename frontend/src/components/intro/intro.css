@@ -1,0 +1,117 @@
+/* Cinematic Intro Design System & 3D Perspective Styles */
+
+:root {
+  --cinematic-bg: #0B0C0E;
+  --cinematic-surface: #111315;
+  --cinematic-device: #17191C;
+  --cinematic-text-main: #F2F1ED;
+  --cinematic-text-sub: #A6A39B;
+  --cinematic-border: #292B2F;
+  --cinematic-accent: #C7FF2F;
+}
+
+/* 3D Container & Hinge Helpers */
+.perspective-1200 {
+  perspective: 1200px;
+  perspective-origin: 50% 68%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Hinge pivot at bottom edge of screen */
+.hinge-bottom {
+  transform-origin: bottom center;
+}
+
+/* Custom subtle noise & ambient radial background */
+.cinematic-radial-bg {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.035) 0%,
+    rgba(23, 25, 28, 0.5) 45%,
+    #0B0C0E 82%
+  );
+}
+
+/* Realistic Keyboard Chiclet Key Matrix */
+.keyboard-deck-bg {
+  background-color: #121316;
+  background-image: linear-gradient(to bottom, #16181C, #111215);
+}
+
+.key-cap {
+  background: linear-gradient(180deg, #1C1E23 0%, #15161A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.keyboard-backlight {
+  box-shadow: inset 0 0 12px rgba(199, 255, 47, 0.08), 0 0 8px rgba(199, 255, 47, 0.06);
+}
+
+/* Realistic Screen Glass Reflection & Anti-Reflective Sheen */
+.glass-reflection {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 28%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+}
+
+/* Electric Lime cursor blink animation */
+@keyframes limeBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-lime-cursor {
+  animation: limeBlink 0.85s infinite step-start;
+}
+
+/* Real hardware screen turn-on sequence (backlight surge + clarity bloom) */
+@keyframes screenPowerOn {
+  0% {
+    opacity: 0;
+    filter: brightness(0.1) contrast(1.4);
+  }
+  40% {
+    opacity: 0.9;
+    filter: brightness(1.15) contrast(1.1);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) contrast(1);
+  }
+}
+
+.animate-screen-wake {
+  animation: screenPowerOn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft ground shadow under devices */
+.laptop-ground-shadow {
+  box-shadow: 0 45px 90px -10px rgba(0, 0, 0, 0.95),
+              0 20px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.phone-ground-shadow {
+  box-shadow: 0 35px 70px -10px rgba(0, 0, 0, 0.95),
+              0 15px 30px -10px rgba(0, 0, 0, 0.75);
+}
+
+/* Anodized Aluminum Chamfer Highlights */
+.chamfer-edge-top {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chamfer-edge-bottom {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+}
